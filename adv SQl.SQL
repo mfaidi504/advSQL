@@ -1392,3 +1392,201 @@ ORDER BY numero_segmenti DESC;
 
 
 -- لاحظ أننا استخدمنا COUNT(s.cod_segmento) وليس COUNT(*) حتى لا نحسب الدائرة التي ليس لديها Segmento كسجل واحد.
+
+
+--split
+-- ["ROMA", "GPON", "12345"]
+SELECT
+    SPLIT('ROMA_GPON_12345', '_') AS risultato;
+
+SELECT
+    SPLIT('ROMA_GPON_12345', '_')[0] AS citta;
+
+
+
+
+
+SELECT
+    des_nome_circuito,
+    SPLIT(des_nome_circuito, '_')[0] AS prima_parte,
+    SPLIT(des_nome_circuito, '_')[1] AS seconda_parte
+FROM l3_qlik.pni_dm_circuito
+LIMIT 20;
+
+--REGEXP
+
+SELECT
+    des_nome_circuito
+FROM l3_qlik.pni_dm_circuito
+WHERE des_nome_circuito RLIKE '[0-9]+';
+
+
+SELECT
+    des_nome_circuito
+FROM l3_qlik.pni_dm_circuito
+WHERE des_nome_circuito RLIKE '^ROMA';
+
+
+--time and date 
+
+SELECT
+    dtt_data_attivazione,
+    HOUR(dtt_data_attivazione) AS ora,
+    MINUTE(dtt_data_attivazione) AS minuti,
+    SECOND(dtt_data_attivazione) AS secondi
+FROM l3_qlik.pni_dm_circuito
+WHERE dtt_data_attivazione IS NOT NULL
+LIMIT 20;
+
+
+
+
+SELECT
+    dtt_data_attivazione,
+    TO_DATE(dtt_data_attivazione) AS data_attivazione
+FROM l3_qlik.pni_dm_circuito
+LIMIT 20;
+
+
+
+SELECT
+    YEAR(dtt_data_attivazione) AS anno,
+    MONTH(dtt_data_attivazione) AS mese,
+    DAY(dtt_data_attivazione) AS giorno
+FROM l3_qlik.pni_dm_circuito
+WHERE dtt_data_attivazione IS NOT NULL;
+
+
+
+
+SELECT
+    cod_circuito,
+    CAST(cod_circuito AS STRING) AS codice_testuale
+FROM l3_qlik.pni_dm_circuito
+LIMIT 10;
+
+
+--cast 
+SELECT
+    cod_circuito,
+    CAST(cod_circuito AS STRING) AS codice_testuale
+FROM l3_qlik.pni_dm_circuito
+LIMIT 10;
+
+SELECT
+    CAST('12345' AS BIGINT) AS codice;
+
+
+SELECT
+    CAST(dtt_data_attivazione AS DATE) AS data_attivazione
+FROM l3_qlik.pni_dm_circuito;
+
+--. IS DISTINCT FROM
+
+
+
+SELECT
+    CASE
+        WHEN NULL IS DISTINCT FROM NULL THEN 'Different'
+        ELSE 'Same'
+    END AS risultato;
+
+SELECT
+    CASE
+        WHEN 'ROMA' IS DISTINCT FROM 'MILANO'
+        THEN 'Different'
+        ELSE 'Same'
+    END AS risultato;
+
+
+SELECT
+    c.cod_circuito,
+    c.flg_monofibra AS circuito_monofibra,
+    s.flg_monofibra AS segmento_monofibra
+FROM l3_qlik.pni_dm_circuito c
+INNER JOIN l3_qlik.pni_dm_segmento s
+    ON c.cod_circuito = s.cod_circuito
+WHERE c.flg_monofibra
+      IS DISTINCT FROM s.flg_monofibra;
+
+--CONCAT
+SELECT
+    CONCAT('OPEN', ' ', 'FIBER') AS risultato;
+
+
+
+SELECT
+    cod_circuito,
+    des_nome_circuito,
+    CONCAT(
+        CAST(cod_circuito AS STRING),
+        ' - ',
+        des_nome_circuito
+    ) AS circuito_completo
+FROM l3_qlik.pni_dm_circuito
+LIMIT 20;
+
+SELECT
+    cod_segmento,
+    CONCAT(
+        des_nome_segmento,
+        ' - Fibre: ',
+        CAST(num_numero_fibre AS STRING)
+    ) AS descrizione_segmento
+FROM l3_qlik.pni_dm_segmento
+LIMIT 20;
+
+--NULLIF
+
+
+SELECT
+    NULLIF(10, 10) AS risultato_1,
+    NULLIF(20, 10) AS risultato_2;
+
+
+
+SELECT
+    des_nome_circuito,
+    NULLIF(TRIM(des_nome_circuito), '') AS nome_pulito
+FROM l3_qlik.pni_dm_circuito
+LIMIT 20;
+
+
+SELECT
+    des_nome_circuito,
+    NULLIF(
+        NULLIF(
+            UPPER(TRIM(des_nome_circuito)),
+            'NULL'
+        ),
+        ''
+    ) AS nome_pulito
+FROM l3_qlik.pni_dm_circuito;
+
+
+
+
+SELECT
+    cod_circuito,
+
+    CONCAT(
+        CAST(cod_circuito AS STRING),
+        ' - ',
+        COALESCE(
+            NULLIF(TRIM(des_nome_circuito), ''),
+            'Nome non disponibile'
+        )
+    ) AS descrizione_circuito
+
+FROM l3_qlik.pni_dm_circuito
+LIMIT 50;
+
+
+COALESCE(
+    NULLIF(UPPER(TRIM(column_name)), ''),
+    'UNKNOWN'
+)
+
+
+
+

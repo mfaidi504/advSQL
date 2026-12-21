@@ -1,4 +1,8 @@
-# أهم 5 أسئلة يجب أن تتعلم طرحها عند رؤية أي جدول
+# أهم 5 أسئلة يجب أن تتعلم طرحها عند رؤية أي جدولSHOW CREATE TABLE test_schema.edificio_l2_tobe;
+SHOW TBLPROPERTIES test_schema.edificio_l2_tobe;
+
+
+show partions ...
 
 1. **What does this table represent?** — ماذا يمثل هذا الجدول؟
 2. **What does each row represent?** — ماذا يمثل كل صف؟

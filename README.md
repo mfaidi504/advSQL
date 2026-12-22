@@ -4,6 +4,13 @@ SHOW TBLPROPERTIES test_schema.edificio_l2_tobe;
 
 show partions ...
 
+
+EXPLAIN
+SELECT COUNT(*) FROM test_schema.edificio_l2_tobe;
+
+
+
+
 1. **What does this table represent?** — ماذا يمثل هذا الجدول؟
 2. **What does each row represent?** — ماذا يمثل كل صف؟
 3. **What is the primary key?** — ما المفتاح الذي يميز السجل؟
